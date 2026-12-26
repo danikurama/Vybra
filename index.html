@@ -6,7 +6,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0d0d12;--ink:#fff;--mute:#a9a9bb;--lime:#b2ff00;--cyan:#1fe0e0;--violet:#9120cc}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(190px + env(safe-area-inset-bottom));
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(270px + env(safe-area-inset-bottom));
 background-image:radial-gradient(60vmax 35vmax at 105% -5%,#9120cccc,transparent 70%),radial-gradient(50vmax 30vmax at 55% -12%,#1fe0e088,transparent 70%);background-repeat:no-repeat}
 main{max-width:620px;margin:auto;padding:0 18px}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
@@ -25,18 +25,26 @@ small{color:var(--mute);display:block}.acts{display:flex;flex-wrap:wrap;gap:6px;
 pre{white-space:pre-wrap;font:inherit;color:var(--mute)}
 #player{position:fixed;bottom:0;left:0;right:0;background:#14141cf5;border-top:1px solid #33333f;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 #player>*{max-width:600px;margin:auto;display:block;width:100%}canvas{height:42px}audio{height:40px}
+nav{display:flex;gap:8px;margin-bottom:8px}nav button{flex:1}nav [aria-current=page]{border-color:var(--lime);color:var(--lime)}[hidden]{display:none!important}#player .ctl{display:flex;gap:8px;margin-top:8px}.ctl button{flex:1}
+nav{margin-top:8px;gap:4px!important}nav button{font-size:.75rem;padding:8px 2px}.big,.idea{display:block;width:100%;text-align:left;border-radius:16px;padding:18px;margin-bottom:10px}.big{background:var(--lime);color:#0d0d12;font-weight:800;text-align:center}
 </style></head><body><main>
-<header><span class="logo">VYBR<b>A</b></span><button id="install">Install app</button></header>
-<h1>What do you want to hear?</h1>
+<header><span class="logo">VYBR<b>A</b></span></header>
+<section id="home"><h1>Make something new</h1><button class="big" data-go="create">Create a song</button><h2>Recent</h2><div id="recent"></div></section>
+<section id="explore" hidden><h1>Explore ideas</h1><div id="ideas"></div></section>
+<section id="create" hidden><h1>What do you want to hear?</h1>
 <textarea id="prompt" rows="3" aria-label="Describe your song" placeholder="A dreamy lo-fi beat for a rainy night"></textarea>
 <div class="chips" id="styles" aria-label="Style"></div>
 <div class="chips" id="moods" aria-label="Mood"></div>
 <input id="title" aria-label="Title" placeholder="Title (optional)">
-<textarea id="lyrics" rows="3" aria-label="Lyrics" placeholder="Your lyrics (optional, saved with the song, not sung)"></textarea>
+<textarea id="lyrics" rows="3" aria-label="Lyrics" placeholder="Your lyrics (optional)"></textarea>
+<p><button id="write">Write starter lyrics</button></p>
+<label><input type="checkbox" id="inst">Instrumental, no singing</label>
 <label><input type="checkbox" id="long">Longer track (about twice the length)</label>
 <button id="make">Create song</button>
-<p id="status" role="status"></p>
-<h2>Your songs</h2><input id="search" aria-label="Search songs" placeholder="Search songs"><div id="list"></div>
+
+</section>
+<section id="library" hidden><h2>Your songs</h2><input id="search" aria-label="Search songs" placeholder="Search songs"><div id="list"></div></section>
+<section id="profile" hidden><h1>Profile</h1><input id="name" aria-label="Your name" placeholder="Your name"><p id="stats"></p><details open id="setup"><summary>AI singing setup</summary><p><small>Paste your Gemini API key. It stays in this browser and is sent only to Google. Each AI song is charged to your Google account. Leave empty to use the free built-in instrumentals.</small></p><input id="key" type="password" autocomplete="off" aria-label="Gemini API key" placeholder="API key"></details><p><button id="install">Install app</button></p></section>
 </main>
-<div id="player"><small id="now">Nothing playing</small><canvas id="wave" width="600" height="42"></canvas><audio id="audio" controls></audio></div>
+<div id="player"><small id="status" role="status"></small><small id="now">Nothing playing</small><canvas id="wave" width="600" height="42"></canvas><audio id="audio" controls></audio><div class="ctl"><button id="prev">Previous</button><button id="next">Next</button><button id="loop" aria-pressed="false">Repeat off</button></div><nav><button data-go="home">Home</button><button data-go="explore">Explore</button><button data-go="create">Create</button><button data-go="library">Library</button><button data-go="profile">Profile</button></nav></div>
 <script src="app.js"></script></body></html>
