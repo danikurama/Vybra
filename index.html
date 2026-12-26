@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VYBRA</title><meta name="theme-color" content="#0d0d12">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d12;--ink:#fff;--mute:#a9a9bb;--lime:#b2ff00;--cyan:#1fe0e0;--violet:#9120cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(190px + env(safe-area-inset-bottom));
+background-image:radial-gradient(60vmax 35vmax at 105% -5%,#9120cccc,transparent 70%),radial-gradient(50vmax 30vmax at 55% -12%,#1fe0e088,transparent 70%);background-repeat:no-repeat}
+main{max-width:620px;margin:auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;font-size:1.7rem;letter-spacing:.08em}.logo b{color:var(--lime);text-shadow:0 0 14px #b2ff0099}
+h1{font-size:1.9rem;line-height:1.2;margin:28px 0 14px}
+textarea,input{width:100%;background:#17171f;color:var(--ink);border:1px solid #33333f;border-radius:14px;padding:13px;font:inherit;margin-bottom:12px}
+button{font:inherit;color:var(--ink);background:#1d1d27;border:1px solid #33333f;border-radius:99px;padding:8px 15px;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips button[aria-pressed=true]{border-color:var(--cyan);background:#10383d}
+label{display:flex;gap:10px;align-items:center;margin:4px 0 14px;color:var(--mute)}label input{width:auto;margin:0;accent-color:var(--lime)}
+#make{width:100%;background:var(--lime);color:#0d0d12;border:0;font-weight:800;padding:15px;box-shadow:0 0 28px #b2ff0055}#make:disabled{opacity:.6}
+h2{font-size:1.2rem;margin:36px 0 8px}
+.song{padding:14px 0;border-bottom:1px solid #2a2a36}.row{display:flex;gap:12px;align-items:center}.row div{flex:1;min-width:0}
+.art{width:52px;height:52px;border-radius:12px;border:0;padding:0;flex:none}
+small{color:var(--mute);display:block}.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.acts button{font-size:.8rem;padding:5px 11px}
+pre{white-space:pre-wrap;font:inherit;color:var(--mute)}
+#player{position:fixed;bottom:0;left:0;right:0;background:#14141cf5;border-top:1px solid #33333f;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#player>*{max-width:600px;margin:auto;display:block;width:100%}canvas{height:42px}audio{height:40px}
+</style></head><body><main>
+<header><span class="logo">VYBR<b>A</b></span><button id="install">Install app</button></header>
+<h1>What do you want to hear?</h1>
+<textarea id="prompt" rows="3" aria-label="Describe your song" placeholder="A dreamy lo-fi beat for a rainy night"></textarea>
+<div class="chips" id="styles" aria-label="Style"></div>
+<div class="chips" id="moods" aria-label="Mood"></div>
+<input id="title" aria-label="Title" placeholder="Title (optional)">
+<textarea id="lyrics" rows="3" aria-label="Lyrics" placeholder="Your lyrics (optional, saved with the song, not sung)"></textarea>
+<label><input type="checkbox" id="long">Longer track (about twice the length)</label>
+<button id="make">Create song</button>
+<p id="status" role="status"></p>
+<h2>Your songs</h2><input id="search" aria-label="Search songs" placeholder="Search songs"><div id="list"></div>
+</main>
+<div id="player"><small id="now">Nothing playing</small><canvas id="wave" width="600" height="42"></canvas><audio id="audio" controls></audio></div>
+<script src="app.js"></script></body></html>
